@@ -1,48 +1,35 @@
 return {
     'nvim-treesitter/nvim-treesitter',
 
+    branch = 'main',
+
     lazy = false,
 
     build = ':TSUpdate',
 
-    opts = {
-        ensure_installed = {
-            'c',
-            'cpp',
-            'java',
-            'go',
-            'python',
-            'haskell',
-            'lua',
-            'javascript',
-            'typescript',
-            'rust',
-            'bash',
-            'fish',
-            'html',
-            'css',
-            'json',
-            'yaml',
-            'hcl',
-            'markdown',
-            'markdown_inline',
-            'dockerfile',
-            'terraform',
-            'make',
-            'cmake',
-        },
+    config = function()
+        require('nvim-treesitter').install({
+            'c', 'cpp', 'java', 'go', 'python', 'haskell', 'lua',
+            'javascript', 'typescript', 'rust', 'bash', 'fish',
+            'html', 'css', 'json', 'yaml', 'hcl', 'markdown',
+            'markdown_inline', 'dockerfile', 'terraform', 'make', 'cmake',
+        })
+    end,
 
-        highlight = {
-            enable = true,
-            additional_vim_regex_highlighting = false,
-        },
+    init = function()
+        vim.api.nvim_create_autocmd('FileType', {
 
-        indent = {
-            enable = true
-        },
-    },
+            group = vim.api.nvim_create_augroup('TreesitterSetup', { clear = true }),
 
-    config = function(_, opts)
-        require('nvim-treesitter.config').setup(opts)
+            callback = function(args)
+                local ft = vim.bo[args.buf].filetype
+                local lang = vim.treesitter.language.get_lang(ft) or ft
+
+                if vim.treesitter.language.add(lang) then
+                    vim.treesitter.start(args.buf, lang)
+                    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
+            end,
+        })
     end,
 }
