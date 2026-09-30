@@ -1,0 +1,338 @@
+----------------
+--- FUNCTION ---
+----------------
+local function uwsm(cmd)
+    -- Prefer 'uwsm-app' since it's faster than 'uwsm app'
+   return 'uwsm-app -- ' .. cmd
+end
+
+local function move_ws_to_mon(dir)
+    local w = hl.get_active_workspace()
+
+    if not w then
+        return
+    end
+
+    hl.dispatch(hl.dsp.workspace.move({ workspace = w.id, monitor = dir }))
+end
+
+local function rgba(str)
+    return 'rgba(' .. str .. ')'
+end
+
+--------------
+--- COLORS ---
+--------------
+local colors = require('catppuccin')
+
+-----------------
+--- VARIABLES ---
+-----------------
+local terminal = 'foot'
+local launcher = 'fuzzel --launch-prefix="uwsm-app -- "'
+local mod = 'SUPER'
+
+----------------
+--- MONITORS ---
+----------------
+hl.monitor({
+    output   = '',
+    mode     = 'preferred',
+    position = 'auto',
+    scale    = 'auto',
+})
+
+-------------
+--- INPUT ---
+-------------
+hl.config({
+    input = {
+        kb_layout = 'us,ru,ua',
+        kb_options = 'grp:alt_shift_toggle',
+        numlock_by_default = true,
+        follow_mouse = 1,
+        sensitivity = 0,
+        touchpad = {
+            natural_scroll = false,
+        },
+    }
+})
+
+---------------------
+--- LOOK AND FEEL ---
+---------------------
+hl.config({
+    general = {
+        border_size = 1,
+
+        gaps_in = 4,
+        gaps_out = 8,
+        float_gaps = 0,
+
+        col = {
+            active_border = { colors = { rgba(colors.blueAlpha .. 'ee'), rgba(colors.lavenderAlpha .. 'ee') }, angle = 45 },
+            inactive_border = rgba(colors.overlay0Alpha .. 'aa'),
+        },
+
+        resize_on_border = true,
+
+        allow_tearing = true,
+
+        layout = 'master',
+    },
+
+    group = {
+        col = {
+            border_active = { colors = { rgba(colors.blueAlpha .. 'ee'), rgba(colors.lavenderAlpha .. 'ee') }, angle = 45 },
+            border_inactive = rgba(colors.overlay0Alpha .. 'aa'),
+        },
+
+        groupbar = {
+            blur = true,
+            font_size = 10,
+            indicator_height = 2,
+            text_color = colors.text,
+            text_color_inactive = colors.subtext0,
+            col = {
+                active = rgba(colors.blueAlpha .. 'ee'),
+                inactive = rgba(colors.overlay0Alpha .. 'aa'),
+            },
+        },
+    },
+
+    decoration = {
+        rounding = 4,
+        rounding_power = 2,
+
+        active_opacity = 1.0,
+        inactive_opacity = 1.0,
+
+        shadow = {
+            enabled = true,
+            range = 12,
+            render_power = 3,
+            color = rgba(colors.baseAlpha .. '80'),
+        },
+
+        blur = {
+            enabled = true,
+            size = 8,
+            passes = 2,
+        },
+    },
+
+    animations = {
+        enabled = true,
+    },
+
+    misc = {
+        font_family = 'Noto Sans',
+
+        force_default_wallpaper = 0,
+        disable_hyprland_logo = true,
+        disable_splash_rendering = true,
+    },
+})
+
+hl.curve('easeOutQuint',   { type = 'bezier', points = { { 0.23, 1 },    { 0.32, 1 } } })
+hl.curve('easeInOutCubic', { type = 'bezier', points = { { 0.65, 0.05 }, { 0.36, 1 } } })
+hl.curve('linear',         { type = 'bezier', points = { { 0, 0 },       { 1, 1 } } })
+hl.curve('almostLinear',   { type = 'bezier', points = { { 0.5, 0.5 },   { 0.75, 1 } } })
+hl.curve('quick',          { type = 'bezier', points = { { 0.15, 0 },    { 0.1, 1 } } })
+
+hl.animation({ leaf = 'global',        enabled = true, speed = 10,   bezier = 'default', })
+hl.animation({ leaf = 'border',        enabled = true, speed = 5.39, bezier = 'easeOutQuint', })
+hl.animation({ leaf = 'windows',       enabled = true, speed = 2.79, bezier = 'easeOutQuint', })
+hl.animation({ leaf = 'windowsIn',     enabled = true, speed = 4.1,  bezier = 'easeOutQuint', style = 'popin 87%', })
+hl.animation({ leaf = 'windowsOut',    enabled = true, speed = 1.49, bezier = 'linear',       style = 'popin 87%', })
+hl.animation({ leaf = 'fadeIn',        enabled = true, speed = 1.73, bezier = 'almostLinear', })
+hl.animation({ leaf = 'fadeOut',       enabled = true, speed = 1.46, bezier = 'almostLinear', })
+hl.animation({ leaf = 'fade',          enabled = true, speed = 3.03, bezier = 'quick', })
+hl.animation({ leaf = 'layers',        enabled = true, speed = 3.81, bezier = 'easeOutQuint', })
+hl.animation({ leaf = 'layersIn',      enabled = true, speed = 4,    bezier = 'easeOutQuint', style = 'fade', })
+hl.animation({ leaf = 'layersOut',     enabled = true, speed = 1.5,  bezier = 'linear',       style = 'fade', })
+hl.animation({ leaf = 'fadeLayersIn',  enabled = true, speed = 1.79, bezier = 'almostLinear', })
+hl.animation({ leaf = 'fadeLayersOut', enabled = true, speed = 1.39, bezier = 'almostLinear', })
+hl.animation({ leaf = 'workspaces',    enabled = true, speed = 1.94, bezier = 'almostLinear', style = 'fade', })
+hl.animation({ leaf = 'workspacesIn',  enabled = true, speed = 1.21, bezier = 'almostLinear', style = 'fade', })
+hl.animation({ leaf = 'workspacesOut', enabled = true, speed = 1.94, bezier = 'almostLinear', style = 'fade', })
+hl.animation({ leaf = 'zoomFactor',    enabled = true, speed = 7,    bezier = 'quick', })
+
+-------------------
+--- KEYBINDINGS ---
+-------------------
+hl.config({
+    binds = {
+        -- Moving focus between windows also cycles through groups (like in Sway)
+        movefocus_cycles_groupfirst = true,
+    },
+})
+
+-- Terminal
+hl.bind(mod .. ' + Return', hl.dsp.exec_cmd(uwsm(terminal)))
+
+-- Launcher
+hl.bind(mod .. ' + SPACE', hl.dsp.exec_cmd(launcher))
+
+-- Shorthand for lock without wlogout
+hl.bind(mod .. ' + Q', hl.dsp.exec_cmd('hyprlock'))
+
+-- Close active window
+hl.bind(mod .. ' + X', hl.dsp.window.close())
+
+-- Power menu
+hl.bind(mod .. ' + SHIFT + E', hl.dsp.exec_cmd(uwsm('wlogout -b 5')))
+
+-- Screenshots
+hl.bind('Print', hl.dsp.exec_cmd(uwsm('hyprshot -m output --raw | satty --filename -')))
+hl.bind('CONTROL + Print', hl.dsp.exec_cmd(uwsm('hyprshot -m region --raw | satty --filename -')))
+
+-- Floating window
+hl.bind(mod .. ' + F', hl.dsp.window.float({ action = 'toggle' }))
+
+-- Maximized window
+hl.bind(mod .. ' + M', hl.dsp.window.fullscreen({ mode = 'maximized', action = 'toggle' }))
+
+-- Moving focus
+hl.bind(mod .. ' + left',  hl.dsp.focus({ direction = 'left' }))
+hl.bind(mod .. ' + right', hl.dsp.focus({ direction = 'right' }))
+hl.bind(mod .. ' + up',    hl.dsp.focus({ direction = 'up' }))
+hl.bind(mod .. ' + down',  hl.dsp.focus({ direction = 'down' }))
+
+hl.bind(mod .. ' + H', hl.dsp.focus({ direction = 'left' }))
+hl.bind(mod .. ' + L', hl.dsp.focus({ direction = 'right' }))
+hl.bind(mod .. ' + K', hl.dsp.focus({ direction = 'up' }))
+hl.bind(mod .. ' + J', hl.dsp.focus({ direction = 'down' }))
+
+-- Move active window
+hl.bind(mod .. ' + SHIFT + H', hl.dsp.window.move({ into_or_create_group = 'l' }))
+hl.bind(mod .. ' + SHIFT + L', hl.dsp.window.move({ into_or_create_group = 'r' }))
+hl.bind(mod .. ' + SHIFT + K', hl.dsp.window.move({ into_or_create_group = 'u' }))
+hl.bind(mod .. ' + SHIFT + J', hl.dsp.window.move({ into_or_create_group = 'd' }))
+
+-- Workspaces
+for i = 1, 10 do
+    local key = i % 10 -- 10 maps to key 0
+
+    -- Switch workspaces
+    hl.bind(mod .. ' + ' .. key, hl.dsp.focus({ workspace = i}))
+
+    -- Move active window to a workspace
+    hl.bind(mod .. ' + SHIFT + ' .. key, hl.dsp.window.move({ workspace = i }))
+end
+
+-- Move workspaces between monitors
+hl.bind(mod .. ' + ALT + H', function() move_ws_to_mon('l') end)
+hl.bind(mod .. ' + ALT + L', function() move_ws_to_mon('r') end)
+
+-- Switch through workspaces
+hl.bind(mod .. ' + TAB', hl.dsp.focus({ workspace = 'e+1' }))
+
+-- Move window with mouse LMB
+hl.bind(mod .. ' + mouse:272', hl.dsp.window.drag())
+
+-- Toggle the current window in/out of a group
+hl.bind(mod .. ' + G', hl.dsp.group.toggle())
+
+-- Media keys
+hl.bind('XF86AudioRaiseVolume',  hl.dsp.exec_cmd('swayosd-client --output-volume raise'),       { locked = true, repeating = true, description = 'Increase volume' })
+hl.bind('XF86AudioLowerVolume',  hl.dsp.exec_cmd('swayosd-client --output-volume lower'),       { locked = true, repeating = true, description = 'Decrease volume' })
+hl.bind('XF86AudioMute',         hl.dsp.exec_cmd('swayosd-client --output-volume mute-toggle'), { locked = true, repeating = true, description = 'Mute' })
+hl.bind('XF86AudioMicMute',      hl.dsp.exec_cmd('swayosd-client --input-volume mute-toggle'),  { locked = true, repeating = true, description = 'Mute mic' })
+hl.bind('XF86MonBrightnessUp',   hl.dsp.exec_cmd('swayosd-client --brightness raise'),          { locked = true, repeating = true, description = 'Increase brightness' })
+hl.bind('XF86MonBrightnessDown', hl.dsp.exec_cmd('swayosd-client --brightness lower'),          { locked = true, repeating = true, description = 'Decrease brightness' })
+
+hl.bind('XF86AudioNext',  hl.dsp.exec_cmd('swayosd-client --playerctl next'),       { locked = true, description = 'Next track' })
+hl.bind('XF86AudioPause', hl.dsp.exec_cmd('swayosd-client --playerctl play-pause'), { locked = true, description = 'Pause' })
+hl.bind('XF86AudioPlay',  hl.dsp.exec_cmd('swayosd-client --playerctl play-pause'), { locked = true, description = 'Play' })
+hl.bind('XF86AudioPrev',  hl.dsp.exec_cmd('swayosd-client --playerctl previous'),   { locked = true, description = 'Previous track' })
+
+------------------------------
+--- WINDOWS AND WORKSPACES ---
+------------------------------
+-- Ignore maximize requests from all apps
+hl.window_rule({
+    name = 'suppress-maximize-events',
+    match = {
+        class = '.*',
+    },
+    suppress_event = 'maximize',
+})
+
+-- Fix some dragging issues with XWayland
+hl.window_rule({
+    name = 'fix-xwayland-drags',
+    match = {
+        class = '^$',
+        title = '^$',
+        xwayland = true,
+        float = true,
+        fullscreen = false,
+        pin = false,
+    },
+    no_focus = true,
+})
+
+-- Make terminal windows transparent
+hl.window_rule({
+    name = 'terminal-transparent',
+    match = {
+        class = terminal,
+    },
+    opacity = 0.85,
+})
+
+-- Windows that should be floating
+for _, class in ipairs({'org.pulseaudio.pavucontrol', 'nm-connection-editor', 'pinentry-gtk'}) do
+    hl.window_rule({
+        match = {
+            class = class,
+        },
+        tag = '+floating-window',
+    })
+end
+
+hl.window_rule({
+    name = 'floating-windows',
+    match = {
+        tag = 'floating-window',
+    },
+    float = true,
+    center = true,
+    dim_around = true,
+})
+
+-- Maximized windows
+hl.window_rule({ match = { class = 'firefox', },  tag = '+maximized', })
+hl.window_rule({ match = { class = 'chromium', }, tag = '+maximized', })
+
+hl.window_rule({
+    name = 'maximized-style',
+    match = {
+        tag = 'maximized',
+    },
+    border_size = 0,
+    rounding = 0,
+    no_shadow = true,
+    maximize = true,
+})
+
+hl.workspace_rule({
+    workspace = 'f[1]',
+    gaps_out = { top = 3, right = 0, bottom = 0, left = 0 },
+    gaps_in = 0,
+})
+
+-- Map common applications to specific workapaces
+hl.window_rule({ match = { class = 'firefox', },                 workspace = '2', })
+hl.window_rule({ match = { class = 'org.mozilla.Thunderbird', }, workspace = '3', })
+hl.window_rule({ match = { class = 'org.telegram.desktop', },    workspace = '4', })
+
+-----------------
+--- AUTOSTART ---
+-----------------
+hl.on('hyprland.start', function()
+    hl.exec_cmd(uwsm('swayosd-server'))
+    hl.exec_cmd('ln -sf "$(find {{ .wallpath }} -type f | shuf -n 1)" {{ .wallpath }}/current && ' .. uwsm('hyprpaper'))
+end)
+
