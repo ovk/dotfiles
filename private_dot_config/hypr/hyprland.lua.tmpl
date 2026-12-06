@@ -292,6 +292,8 @@ for _, class in ipairs({'org.pulseaudio.pavucontrol', 'nm-connection-editor', 'p
     })
 end
 
+hl.window_rule({ match = { class = 'firefox', title = 'Library' }, tag = '+floating-window' })
+
 hl.window_rule({
     name = 'floating-windows',
     match = {
@@ -303,7 +305,7 @@ hl.window_rule({
 })
 
 -- Maximized windows
-hl.window_rule({ match = { class = 'firefox', },  tag = '+maximized', })
+hl.window_rule({ match = { class = 'firefox', initial_title = '^Mozilla Firefox$' },  tag = '+maximized', })
 hl.window_rule({ match = { class = 'chromium', }, tag = '+maximized', })
 
 hl.window_rule({
