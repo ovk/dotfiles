@@ -1,10 +1,11 @@
 function import_posix_env --description 'Import environment variables from ~/.profile and /etc/profile'
     argparse 'v/verbose' -- $argv
 
-    set newenv (env | sort | bash -l -c 'comm -13 - <(env | sort)')
+    set -l newenv (env | sort | bash -l -c 'comm -13 - <(env | sort)')
 
     for e in $newenv
-        set name (echo "$e" | cut -d '=' -f 1 | string trim)
+        set -l parts (string split -m 1 '=' -- "$e")
+        set -l name $parts[1]
 
         if test "$name" != "_"; and test "$name" != "SHLVL"
             if test "$name" = "PATH"
@@ -27,4 +28,3 @@ function import_posix_env --description 'Import environment variables from ~/.pr
         end
     end
 end
-

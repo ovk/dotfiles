@@ -9,12 +9,13 @@
 This repository contains my personal dotfiles for Linux.
 
 Dotfiles are managed with [Chezmoi](https://www.chezmoi.io/) tool.
-During `init`, there will be prompt for a few variables:
+During `init`, there will be prompts for a few variables:
 
 - `email` - Email address used for Git config.
 - `gitname` - User name for Git.
 - `gitsignkey` - ID of the signing key for Git.
-- `desktop` - boolean flag, `true` if this is a desktop machine (so Hyprland and other desktop-related tools will be installed), and `false` for terminal-only.
+- `desktop` - boolean flag, `true` if this is a desktop machine (so Hyprland and other desktop-related tools will be configured), and `false` for terminal-only.
+- `wallpath` - path to the wallpapers directory (only prompted for desktop machines).
 
 > **Note**
 >
@@ -37,7 +38,7 @@ During `init`, there will be prompt for a few variables:
 Overall, the goal was to keep the system pleasant looking but not visually distracting.
 So the colors were chosen to be somewhat muted and low-contrast.
 In most places, [Catppuccin](https://catppuccin.com/) color theme, or some variation of it, was used (Frappe variant),
-while there are a few places that use [Nord-like](https://www.nordtheme.com/) theme.
+while there are a few places that use [Nord-like](https://www.nordtheme.com/) theme or intentionally deviate from the palette.
 The exception is GUI applications (GTK, Qt) which deliberately use light color theme (see below).
 
 ### Terminal-only tools
@@ -82,10 +83,10 @@ And the following config files are installed:
 #### Fonts and themes
 
 Graphical environment is configured to use [Noto](https://fonts.google.com/noto) fonts,
-while terminal uses [Ubuntu](https://design.ubuntu.com/font/) font.
+while terminal uses [Ubuntu Mono](https://design.ubuntu.com/font/) font.
 [Nerd Fonts](https://www.nerdfonts.com/) used for icons.
 
-For GUI applications, Arc is used at the main theme and Papirus as the icon theme.
+For GUI applications, Adwaita is used as the main GTK theme, KvArc as the Kvantum/Qt theme, and Papirus as the icon theme.
 
 #### Login and startup
 
@@ -108,7 +109,7 @@ Even more so, after `pam_environment` deprecation.
 In this repository, all terminal-only (i.e. non-desktop) user environment variables are configured in `~/.profile` file.
 While this file is read by most login managers and POSIX shells (such as bash), fish shell doesn't read it.
 As a workaround, `config.fish` runs this file in a bash login session and imports additional
-environment. See `import_posix_env ` function in the `fish/functions/import_posix_env .fish` file.
+environment. See `import_posix_env` function in the `fish/functions/import_posix_env.fish` file.
 This is only done if environment variables from the `~/.profile` weren't already imported (e.g. by login manager).
 
 As for desktop-specific environment variables, they are set by UWSM and configured in `~/.config/uwsm/env` file.

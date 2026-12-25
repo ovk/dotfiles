@@ -34,7 +34,7 @@ set timefmt="%b %e, %Y %H:%M:%S"
 " Show list of matches on tab completion in command-line mode
 set wildmenu
 
-" Show list of matches on tab completion in command-line mode
+" Display wildmenu in a bar above the command-line
 set wildstyle=bar
 
 " Display suggestions in normal, visual and view modes for keys, marks and
@@ -84,7 +84,7 @@ set findprg='find %s %a -print , -type d \( ! -readable -o ! -executable -o -pat
 " Exclude some folders from grep
 set grepprg='grep -n -H -I -r --exclude-dir=.git --exclude-dir=node_modules %i %a %s'
 
-" Some cusstom commands
+" Some custom commands
 command! run !! ./%f
 command! diff nvim -d %f %F
 command! zip zip -r %a.zip %f %m

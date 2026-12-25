@@ -77,7 +77,7 @@
     "hyprland/language": {
         "format-en": "en",
         "format-ru": "ru",
-        "format-uk": "ua",
+        "format-uk": "ua"
     },
 
     "clock": {

@@ -7,7 +7,7 @@ reload-threads 12
 browser firefox
 datetime-format "%b %d, %Y %R"
 
-# Vi style vindings
+# Vi style bindings
 unbind-key j
 unbind-key k
 unbind-key J

@@ -325,7 +325,7 @@ hl.workspace_rule({
     gaps_in = 0,
 })
 
--- Map common applications to specific workapaces
+-- Map common applications to specific workspaces
 hl.window_rule({ match = { class = 'firefox', },                 workspace = '2', })
 hl.window_rule({ match = { class = 'org.mozilla.Thunderbird', }, workspace = '3', })
 hl.window_rule({ match = { class = 'org.telegram.desktop', },    workspace = '4', })
@@ -335,6 +335,6 @@ hl.window_rule({ match = { class = 'org.telegram.desktop', },    workspace = '4'
 -----------------
 hl.on('hyprland.start', function()
     hl.exec_cmd(uwsm('swayosd-server'))
-    hl.exec_cmd('ln -sf "$(find {{ .wallpath }} -type f | shuf -n 1)" {{ .wallpath }}/current && ' .. uwsm('hyprpaper'))
+    hl.exec_cmd('ln -sf "$(find "{{ .wallpath }}" -type f | shuf -n 1)" "{{ .wallpath }}/current" && ' .. uwsm('hyprpaper'))
 end)
 
