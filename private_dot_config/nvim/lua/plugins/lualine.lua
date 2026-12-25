@@ -3,7 +3,7 @@ return {
 
     lazy = false,
 
-    dependencies = { 'kyazdani42/nvim-web-devicons' },
+    dependencies = { 'nvim-tree/nvim-web-devicons' },
 
     opts = {
         options = {

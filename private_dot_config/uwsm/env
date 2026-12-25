@@ -14,4 +14,4 @@ export NVD_BACKEND="direct"
 export XCURSOR_SIZE="24"
 export HYPRCURSOR_SIZE="24"
 
-source "$HOME/.profile"
+. "$HOME/.profile"

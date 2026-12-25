@@ -3,10 +3,10 @@ export FISH_PROFILE_READ="yes"
 
 export EDITOR="nvim"
 
-[[ -z "$XDG_CONFIG_HOME" ]] && export XDG_CONFIG_HOME="$HOME/.config"
-[[ -z "$XDG_CACHE_HOME" ]] && export XDG_CACHE_HOME="$HOME/.cache"
-[[ -z "$XDG_DATA_HOME" ]] && export XDG_DATA_HOME="$HOME/.local/share"
-[[ -z "$XDG_STATE_HOME" ]] && export XDG_STATE_HOME="$HOME/.local/state"
+[ -z "$XDG_CONFIG_HOME" ] && export XDG_CONFIG_HOME="$HOME/.config"
+[ -z "$XDG_CACHE_HOME" ] && export XDG_CACHE_HOME="$HOME/.cache"
+[ -z "$XDG_DATA_HOME" ] && export XDG_DATA_HOME="$HOME/.local/share"
+[ -z "$XDG_STATE_HOME" ] && export XDG_STATE_HOME="$HOME/.local/state"
 
 export LESSHISTFILE="/dev/null"
 export HISTFILE="$XDG_STATE_HOME/bash/history"
@@ -28,7 +28,7 @@ export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR/npm"
 export GNUPGHOME="$XDG_DATA_HOME/gnupg"
 
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME/nv"
-exporet __GL_SHADER_DISK_CACHE_PATH="$XDG_CACHE_HOME/nv"
+export __GL_SHADER_DISK_CACHE_PATH="$XDG_CACHE_HOME/nv"
 
 export WINEPREFIX="$XDG_DATA_HOME/wine"
 

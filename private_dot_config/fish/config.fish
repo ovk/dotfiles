@@ -6,9 +6,10 @@ if status --is-interactive
     if test -z "$FISH_PROFILE_READ"
         import_posix_env
     end
+
+    set -gx GPG_TTY (tty)
 end
 
-set -gx GPG_TTY (tty)
 set -g fish_greeting
 
 fish_config theme choose "frappe"
