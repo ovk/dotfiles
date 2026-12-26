@@ -4,7 +4,7 @@ local utils = require('functions')
 vim.api.nvim_create_autocmd('TextYankPost', {
     group = vim.api.nvim_create_augroup('ovk.hl_on_yank', { clear = true }),
     callback = function()
-        vim.highlight.on_yank({ higroup = 'IncSearch', timeout = 700 })
+        vim.hl.hl_op({ higroup = 'IncSearch', timeout = 700 })
     end
 })
 

@@ -10,7 +10,7 @@ return {
     config = function()
         require('nvim-treesitter').install({
             'c', 'cpp', 'java', 'go', 'python', 'haskell', 'lua',
-            'javascript', 'typescript', 'rust', 'bash', 'fish',
+            'javascript', 'typescript', 'tsx', 'rust', 'bash', 'fish',
             'html', 'css', 'json', 'yaml', 'hcl', 'markdown',
             'markdown_inline', 'dockerfile', 'terraform', 'make', 'cmake',
         })

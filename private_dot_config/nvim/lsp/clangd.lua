@@ -8,5 +8,7 @@ return {
         'compile_commands.json',
         'compile_flags.txt',
         '.git',
+        'CMakeLists.txt',
+        'Makefile'
     },
 }

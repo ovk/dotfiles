@@ -5,8 +5,6 @@ return {
 
     lazy = false,
 
-    after = 'catppuccin',
-
     keys = {
         -- Quick navigation between buffers
         { '<leader>1', '<cmd>BufferLineGoToBuffer 1<cr>' },

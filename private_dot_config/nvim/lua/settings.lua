@@ -4,7 +4,6 @@
 vim.o.mouse          = 'a'                -- Enable mouse support
 vim.o.termguicolors  = true               -- Enable 24 bit colors
 vim.o.modeline       = false              -- Disable modeline
-vim.o.secure         = true               -- No commands in .nvimrc, .exrc
 vim.o.hidden         = true               -- Allow hidden buffers
 vim.o.spell          = true               -- Enable spell checking
 vim.o.spelllang      = 'en'               -- Spell checking language
@@ -23,11 +22,10 @@ vim.o.matchpairs     = '(:),{:},[:],<:>'  -- Characters that form pairs
 vim.o.clipboard      = 'unnamedplus'      -- Use '+' register for clipboard
 vim.o.jumpoptions    = 'view'             -- Don't scroll buffers so that cursor is in the center
 
-vim.o.completeopt    = 'menu,menuone,noselect'
 vim.o.sessionoptions = 'blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal'
 vim.o.shada          = '\'0,<0,f0,s10,h'
 vim.o.diffopt        = 'internal,filler,algorithm:histogram,indent-heuristic'
-vim.o.wildignore     = '*.o,*~,*.pyc,*pycache*,node_modules'
+vim.o.wildignore     = '*.o,*~,*.pyc,*/__pycache__/*,*/node_modules/*'
 vim.o.wildmode       = 'longest:full'
 
 -------------------------------------------------------------------------------
@@ -58,7 +56,6 @@ vim.o.showcmd    = true    -- Show command at the bottom
 vim.o.cursorline = false   -- Don't highlight cursor line
 vim.o.wildmenu   = true    -- Enable visual completion menu
 vim.o.pumblend   = 15      -- Pop-up menu transparency
-vim.o.lazyredraw = true    -- Enable lazy redraw
 vim.o.showmatch  = false   -- Disable jump to matching bracket
 vim.o.laststatus = 2       -- Always show status line
 vim.o.ruler      = true    -- Show cursor position
@@ -71,8 +68,9 @@ vim.o.listchars  = 'eol:↲,nbsp:␣,tab:▸→,extends:❯,precedes:❮,trail:�
 vim.o.fillchars  = 'eob: ' -- Customise fill characters
 
 -- Disable netrw as per nvim-tree docs.
-vim.g.loaded_netrw       = 1
-vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_netrw           = 1
+vim.g.loaded_netrwPlugin     = 1
+vim.g.loaded_nvim_dir_plugin = 1
 
 -- Enable new command line and messages UI
 require('vim._core.ui2').enable({})

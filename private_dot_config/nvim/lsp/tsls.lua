@@ -9,5 +9,5 @@ return {
         'typescriptreact',
         'typescript.tsx',
     },
-    root_markers = { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb', 'bun.lock', 'deno.lock', '.git' }
+    root_markers = { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb', 'bun.lock', 'deno.lock', '.git', 'tsconfig.json', 'jsconfig.json' }
 }

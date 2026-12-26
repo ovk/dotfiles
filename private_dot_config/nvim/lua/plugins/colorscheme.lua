@@ -82,8 +82,7 @@ return {
                 dap = true,
                 dap_ui = true,
                 nvimtree = true,
-                treesitter = true,
-                lsp_trouble = true
+                lsp_trouble = true,
             },
         })
 

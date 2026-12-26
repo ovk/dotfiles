@@ -13,7 +13,7 @@ vim.lsp.enable({
     'yamlls',
     'terraformls' })
 
--- Built-int diagnostic config
+-- Built-in diagnostic config
 vim.diagnostic.config({
     virtual_text = { prefix = '' },
     signs = {
@@ -30,9 +30,9 @@ vim.diagnostic.config({
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
-    group = vim.api.nvim_create_augroup('ovk.lsp', {}),
+    group = vim.api.nvim_create_augroup('ovk.lsp', { clear = true }),
     callback = function(ev)
-        local bufopts = { noremap = true, silent = true, buffer = ev.buf }
+        local bufopts = { silent = true, buf = ev.buf }
 
         -- The default <CTRL+S> isn't very intuitive and <CTRL+K> is similar to 'K' in normal mode.
         lmap('i', '<C-k>', vim.lsp.buf.signature_help, bufopts)

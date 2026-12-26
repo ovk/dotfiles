@@ -19,7 +19,7 @@ return {
             lualine_y = { 'progress' },
             lualine_z = { 'location' }
         },
-        extensions = { 'nvim-tree' },
+        extensions = { 'nvim-tree', 'aerial', 'trouble', 'nvim-dap-ui', 'mason' },
     },
 
     config = function(_, opts)
